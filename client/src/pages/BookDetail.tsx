@@ -84,10 +84,12 @@ export default function BookDetail() {
                   href={book.pdfUrl} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="glowing-btn"
+                  className="glowing-btn glowing-btn--primary"
                 >
-                  Enter the Story
+                  <BookOpen size={20} />
+                  <span>Enter the Story · Read Book</span>
                 </a>
+                <p className="action-hint">Revised Edition · Opens full book (PDF)</p>
               </div>
             )}
           </div>
@@ -177,6 +179,27 @@ export default function BookDetail() {
                   <p>"Love is not always about grand gestures or perfect moments. It’s about being present in the imperfections, finding beauty in the flaws, and choosing to stay even when it’s easier to walk away. This story is for anyone who has ever hesitated, doubted, or feared love, yet found the courage to embrace it anyway."</p>
                 </div>
               </section>
+
+              {book.firstEditionPdfUrl && (
+                <section className="first-edition-section scroll-fade">
+                  <div className="first-edition-strip">
+                    <div className="first-edition-strip__info">
+                      <span className="first-edition-strip__label">Archive · First Edition (Draft 1)</span>
+                      <p className="first-edition-strip__desc">
+                        The original first copy of the manuscript, preserved for reference.
+                      </p>
+                    </div>
+                    <a
+                      href={book.firstEditionPdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="first-edition-btn"
+                    >
+                      Read Draft 1 (PDF)
+                    </a>
+                  </div>
+                </section>
+              )}
             </>
           )}
         </main>

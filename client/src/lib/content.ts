@@ -128,7 +128,7 @@ export type PressKit = { creator: string; role: string; archiveName: string; sho
 export const pressKit = press as PressKit;
 
 export type Book = {
-  id: string; slug: string; title: string; status: string; category: string; date: string; excerpt: string; pdfUrl: string; coverImage?: string; tags: string[]; published: boolean; featured: boolean;
+  id: string; slug: string; title: string; status: string; category: string; date: string; excerpt: string; pdfUrl: string; firstEditionPdfUrl?: string; coverImage?: string; tags: string[]; published: boolean; featured: boolean;
 };
 export const publishedBooks = (books as Book[]).filter((entry) => entry.published);
 export function findBook(slug: string) { return publishedBooks.find((entry) => entry.slug === slug); }
