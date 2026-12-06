@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, BookOpen, BookText, ChevronDown, ChevronUp, FlaskConical, FolderOpen, Library as LibraryIcon, SlidersHorizontal } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpen, BookText, ChevronDown, ChevronUp, FlaskConical, FolderOpen, Library as LibraryIcon, SlidersHorizontal, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
 import SiteShell from "@/components/SiteShell";
@@ -122,6 +122,7 @@ const SECTION_LIMIT = 3;
 export default function Library() {
   const [activeFilter, setActiveFilter] = useState<LibraryFilter>("all");
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({});
+  const [activeCover, setActiveCover] = useState<"meadow" | "sky">("meadow");
 
   const toggleSection = (section: string) => {
     setExpandedSections((prev) => ({ ...prev, [section]: !prev[section] }));
@@ -207,6 +208,72 @@ export default function Library() {
               subtitle="Stories, novels, and creative fiction — tales that linger in the mind."
               accent="#1e293b"
             />
+
+            {/* ── Upcoming Novel Spotlight: One Lakh Reasons to Live ── */}
+            <div className="upcoming-novel-spotlight" aria-label="Upcoming novel: One Lakh Reasons to Live">
+              <div className="upcoming-novel-spotlight__glow" aria-hidden="true" />
+
+              <div className="upcoming-novel-spotlight__copy">
+                <span className="upcoming-novel-spotlight__badge">
+                  <Sparkles size={13} /> Upcoming Novel · Coming Soon
+                </span>
+                <h3>
+                  One Lakh Reasons <em>to Live</em>
+                </h3>
+                <p className="upcoming-novel-spotlight__byline">
+                  A Novel by Om Nandurkar · Dual Cover Reveal
+                </p>
+                <p className="upcoming-novel-spotlight__teaser">
+                  A new story is on the horizon. Synopsis, chapters, and release details arriving soon.
+                </p>
+
+                <div className="upcoming-novel-spotlight__switcher" role="group" aria-label="Switch book poster edition">
+                  <button
+                    type="button"
+                    className={`spotlight-edition-btn ${activeCover === "meadow" ? "is-active" : ""}`}
+                    onClick={() => setActiveCover("meadow")}
+                  >
+                    01 · Meadow Cover
+                  </button>
+                  <button
+                    type="button"
+                    className={`spotlight-edition-btn ${activeCover === "sky" ? "is-active" : ""}`}
+                    onClick={() => setActiveCover("sky")}
+                  >
+                    02 · Sky Cover
+                  </button>
+                </div>
+              </div>
+
+              <div className="upcoming-novel-spotlight__stage">
+                <button
+                  type="button"
+                  aria-label="Select Meadow Cover poster"
+                  className={`spotlight-poster spotlight-poster--meadow ${activeCover === "meadow" ? "is-front" : "is-back"}`}
+                  onClick={() => setActiveCover("meadow")}
+                >
+                  <img
+                    src="/assets/Books/one-lakh-reasons-to-live-meadow.jpg"
+                    alt="One Lakh Reasons to Live — Meadow Cover Poster"
+                  />
+                  <span className="spotlight-poster__spine" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  aria-label="Select Sky Cover poster"
+                  className={`spotlight-poster spotlight-poster--sky ${activeCover === "sky" ? "is-front" : "is-back"}`}
+                  onClick={() => setActiveCover("sky")}
+                >
+                  <img
+                    src="/assets/Books/one-lakh-reasons-to-live-sky.jpg"
+                    alt="One Lakh Reasons to Live — Sky Cover Poster"
+                  />
+                  <span className="spotlight-poster__spine" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
             <div className="library-card-grid">
               {visibleBooks.map((entry, index) => (
                 <BookCard entry={entry} index={index} key={entry.id} />
