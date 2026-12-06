@@ -2,7 +2,7 @@ import { ArrowDownRight, ArrowUpRight, Atom, BookOpen, CirclePlay, Disc3, Extern
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import SiteShell from "@/components/SiteShell";
-import DaftarHypeBanner from "@/components/DaftarHypeBanner";
+import UpcomingBookBanner from "@/components/UpcomingBookBanner";
 import { homeContent, studioProfile } from "@/lib/content";
 import { toast } from "sonner";
 
@@ -133,8 +133,8 @@ export default function Home() {
         <p className="studio-hero__corner-note">click the record label<br />for a fresh thought</p>
       </section>
 
-      {/* ── DAFTAR Album Hype Banner ── */}
-      <DaftarHypeBanner />
+      {/* ── Upcoming Book Banner ── */}
+      <UpcomingBookBanner />
 
       <section className="now-playing-section" aria-labelledby="now-playing-title">
         <div className="now-playing-section__label-wrap">
