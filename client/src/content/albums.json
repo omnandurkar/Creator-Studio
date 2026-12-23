@@ -4,48 +4,52 @@
     "slug": "daftar",
     "title": "DAFTAR",
     "type": "album",
-    "releaseDate": "2026-10-15",
+    "releaseDate": "2026-12-07",
     "coverImage": "/assets/Music/Originals/Daftar/Daftar-poster.jpg",
+    "audioPreview": "/assets/Music/Originals/Daftar/Routine.mp3",
     "duration": "14:20",
-    "description": "FOUR SONGS. ONE WORKDAY. Om Nandurkar's upcoming concept album capturing office life, corporate chaos, stolen coffee breaks, and evening local train fatigue.",
-    "mood": ["office-life", "city-chaos", "acoustic-pop", "relatable"],
+    "description": "FOUR SONGS. ONE WORKDAY. Om Nandurkar's concept album capturing office life, corporate chaos, stolen coffee breaks, and evening local train fatigue. Out now.",
+    "mood": [
+      "office-life",
+      "city-chaos",
+      "acoustic-pop",
+      "relatable"
+    ],
     "links": {},
-    "trackIds": ["routine-001", "office-mein-ishq-001", "daftar-ka-dhua-001", "local-ki-thakan-001"],
+    "trackIds": [
+      "routine-001",
+      "office-mein-ishq-001",
+      "daftar-ka-dhua-001",
+      "local-ki-thakan-001"
+    ],
     "story": "Written during late office hours and daily local train commutes across Mumbai. 'DAFTAR' tells the story of a single 9-to-5 workday—from morning desk setups and stolen printer glances, to terrace tea breaks, evening burnout, and the quiet relief of heading home.",
     "storyPlace": "Office Desk & Mumbai Local Train",
-    "credits": [{ "role": "composition, lyrics, vocals, production", "name": "Om Nandurkar" }],
-    "timeline": [
-      { "date": "September 2026", "title": "album announcement & hype", "detail": "Official artwork revealed and interactive pre-save launched in Creator Studio." },
-      { "date": "Coming Soon", "title": "four tracks dropping", "detail": "Full EP releasing across all music streaming platforms." }
+    "credits": [
+      {
+        "role": "composition, lyrics, vocals, production",
+        "name": "Om Nandurkar"
+      }
     ],
-    "relatedIds": ["first-drop-001", "tere-ishq-mein-001"],
+    "timeline": [
+      {
+        "date": "September 2026",
+        "title": "album announcement & hype",
+        "detail": "Official artwork revealed and interactive pre-save launched in Creator Studio."
+      },
+      {
+        "date": "December 2026",
+        "title": "full album released",
+        "detail": "All four tracks are now live to stream right here in Creator Studio."
+      }
+    ],
+    "relatedIds": [
+      "first-drop-001",
+      "tere-ishq-mein-001"
+    ],
     "published": true,
     "featured": true,
-    "isUpcoming": true,
+    "isUpcoming": false,
     "pastelBg": "#edf7f6",
     "accentColor": "#2d7a78"
-  },
-  {
-    "id": "album-layout-001",
-    "slug": "blue-room-notes",
-    "title": "Blue Room Notes",
-    "type": "ep",
-    "releaseDate": "2026-06-12",
-    "coverImage": "",
-    "duration": "06:17",
-    "description": "A small foldout EP: three tracks, three times of day, one blue room.",
-    "mood": ["blue-room", "between-hours", "sketchbook"],
-    "links": {},
-    "trackIds": ["song-layout-001", "song-layout-002", "song-layout-003"],
-    "story": "Three small hours held together as a foldout listening room.",
-    "storyPlace": "the blue room / volume 02",
-    "credits": [{ "role": "concept, sequence", "name": "om // blue room" }],
-    "timeline": [
-      { "date": "April–June", "title": "three small rooms", "detail": "Each track holds a different hour in the foldout." },
-      { "date": "June 12", "title": "foldout filed", "detail": "The three cards became a single album-shaped archive object." }
-    ],
-    "relatedIds": ["song-layout-001", "song-layout-002", "song-layout-003"],
-    "published": true,
-    "featured": true
   }
 ]

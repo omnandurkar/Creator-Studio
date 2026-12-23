@@ -3,11 +3,11 @@
  * page—powder blue, navy ink, record grooves, equalizer bars, and a distinctly
  * different sonic world while preserving the shared printed-paper construction.
  */
-import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Disc3, Headphones, Layers, Music2, Orbit, Play, Plus, SlidersHorizontal, Sparkles, Youtube } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Disc3, Headphones, Layers, Music2, Orbit, Pause, Play, Plus, SlidersHorizontal, Sparkles, Youtube } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import SiteShell from "@/components/SiteShell";
-import { publishedReleases, contactDetails, type Release } from "@/lib/content";
+import { publishedReleases, publishedSongs, contactDetails, type Release } from "@/lib/content";
 import "../music-youtube.css";
 
 type ShelfScope = "all" | "studio" | "youtube";
@@ -157,9 +157,51 @@ export default function Music() {
   const [activeVideoId, setActiveVideoId] = useState<string>(YOUTUBE_SESSIONS[0].videoId);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 
+  const [activeDaftarId, setActiveDaftarId] = useState<string>("routine-001");
+  const [playingTrackId, setPlayingTrackId] = useState<string | null>(null);
+  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+
+  useEffect(() => {
+    const onAudioStatus = (event: Event) => {
+      const detail = (event as CustomEvent<{ id?: string; isPlaying?: boolean }>).detail;
+      if (detail?.id) setPlayingTrackId(detail.id);
+      setIsAudioPlaying(Boolean(detail?.isPlaying));
+    };
+    window.addEventListener("creator-studio:audio-status", onAudioStatus);
+    return () => window.removeEventListener("creator-studio:audio-status", onAudioStatus);
+  }, []);
+
+  const daftarTracks = useMemo(() => {
+    const ids = ["routine-001", "office-mein-ishq-001", "daftar-ka-dhua-001", "local-ki-thakan-001"];
+    return ids
+      .map((id) => publishedSongs.find((s) => s.id === id))
+      .filter((s): s is NonNullable<typeof s> => Boolean(s));
+  }, []);
+
+  const activeDaftarTrack = useMemo(
+    () => daftarTracks.find((t) => t.id === activeDaftarId) ?? daftarTracks[0],
+    [daftarTracks, activeDaftarId]
+  );
+
+  const toggleDaftarTrack = (track: (typeof daftarTracks)[number]) => {
+    setActiveDaftarId(track.id);
+    if (!track.audioPreview) return;
+    if (playingTrackId === track.id) {
+      window.dispatchEvent(new CustomEvent("creator-studio:toggle-play"));
+    } else {
+      window.dispatchEvent(
+        new CustomEvent("creator-studio:play-release", {
+          detail: { id: track.id, title: track.title, source: track.audioPreview, label: "DAFTAR Album" },
+        })
+      );
+    }
+  };
+
   const moods = useMemo(() => Array.from(new Set(publishedReleases.flatMap((release) => release.mood ?? []))).slice(0, 6), []);
   const visibleReleases = useMemo(() => {
-    const byFormat = activeFilter === "all" ? publishedReleases : activeFilter === "demo" ? publishedReleases.filter((release) => release.type === "demo" || release.type === "collaboration") : publishedReleases.filter((release) => release.type === activeFilter);
+    const daftarTrackIds = new Set(["routine-001", "office-mein-ishq-001", "daftar-ka-dhua-001", "local-ki-thakan-001"]);
+    const base = publishedReleases.filter((r) => !daftarTrackIds.has(r.id));
+    const byFormat = activeFilter === "all" ? base : activeFilter === "demo" ? base.filter((release) => release.type === "demo" || release.type === "collaboration") : base.filter((release) => release.type === activeFilter);
     return activeMood ? byFormat.filter((release) => release.mood?.includes(activeMood)) : byFormat;
   }, [activeFilter, activeMood]);
 
@@ -246,8 +288,81 @@ export default function Music() {
                 <h3>Uploaded directly <em>on the archive.</em></h3>
               </div>
             </div>
-            <span className="music-shelf-block__badge">{visibleReleases.length} releases</span>
+            <span className="music-shelf-block__badge">{visibleReleases.length + daftarTracks.length} releases</span>
           </div>
+
+          {/* ── Featured Concept Album: DAFTAR Interactive Showcase ── */}
+          {daftarTracks.length > 0 && activeDaftarTrack && (
+            <div className="daftar-showcase" aria-label="DAFTAR Concept Album">
+              <div className="daftar-showcase__art-col">
+                <div className="daftar-showcase__poster-stage">
+                  <div
+                    className={`daftar-showcase__vinyl ${
+                      isAudioPlaying && playingTrackId === activeDaftarTrack.id ? "is-spinning" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <div className="daftar-showcase__poster-frame">
+                    <img
+                      src={activeDaftarTrack.coverImage || "/assets/Music/Originals/Daftar/Daftar-poster.jpg"}
+                      alt={`${activeDaftarTrack.title} poster`}
+                    />
+                    <span className="daftar-showcase__now-tag">
+                      {activeDaftarTrack.storyPlace ?? "DAFTAR · 4 Tracks"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="daftar-showcase__body">
+                <div className="daftar-showcase__top">
+                  <div>
+                    <p className="daftar-showcase__kicker">
+                      <Sparkles size={12} /> Concept Album · Out Now
+                    </p>
+                    <h4>D A F T A R</h4>
+                    <p className="daftar-showcase__sub">
+                      Four songs, one 9-to-5 workday — click any chapter below to spin its poster and listen right here.
+                    </p>
+                  </div>
+                  <Link href="/music/daftar" className="daftar-showcase__album-link">
+                    Album Room <ArrowUpRight size={14} />
+                  </Link>
+                </div>
+
+                <div className="daftar-tracks-grid">
+                  {daftarTracks.map((track, idx) => {
+                    const isSelected = track.id === activeDaftarTrack.id;
+                    const isTrackPlaying = isAudioPlaying && playingTrackId === track.id;
+                    return (
+                      <button
+                        key={track.id}
+                        type="button"
+                        className={`daftar-track-tile ${isSelected ? "is-active" : ""}`}
+                        onClick={() => toggleDaftarTrack(track)}
+                      >
+                        <div className="daftar-track-tile__thumb">
+                          <img src={track.coverImage} alt={`${track.title} poster`} />
+                        </div>
+                        <div className="daftar-track-tile__meta">
+                          <span className="daftar-track-tile__time">
+                            0{idx + 1} · {track.storyPlace ?? track.duration}
+                          </span>
+                          <span className="daftar-track-tile__title">{track.title}</span>
+                          {track.lyricFragments?.[0] && (
+                            <span className="daftar-track-tile__lyric">{track.lyricFragments[0]}</span>
+                          )}
+                        </div>
+                        <span className="daftar-track-tile__play" aria-hidden="true">
+                          {isTrackPlaying ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
 
           <div className="music-filter-row" aria-label="Filter music releases">
             <span className="music-filter-row__label"><SlidersHorizontal size={15} /> Filter by format</span>

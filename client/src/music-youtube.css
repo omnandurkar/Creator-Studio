@@ -793,3 +793,464 @@
   }
 }
 
+/* ── DAFTAR Concept Album Interactive Showcase ── */
+.daftar-showcase {
+  position: relative;
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 2.2rem;
+  padding: 2rem;
+  margin-bottom: 2.2rem;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(251, 146, 60, 0.12), transparent 46%),
+    radial-gradient(circle at 12% 85%, rgba(45, 212, 191, 0.12), transparent 48%),
+    rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: #111d33;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 20px 46px rgba(17, 29, 51, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  overflow: hidden;
+}
+
+.daftar-showcase__art-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.daftar-showcase__poster-stage {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.daftar-showcase__vinyl {
+  position: absolute;
+  right: -28px;
+  width: 78%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at center, #090d16 0 3px, #1e293b 3px 6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.daftar-showcase__vinyl.is-spinning {
+  animation: yt-vinyl-spin 6s linear infinite;
+}
+
+.daftar-showcase__poster-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  z-index: 2;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.daftar-showcase__poster-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.daftar-showcase__poster-frame:hover img {
+  transform: scale(1.04);
+}
+
+.daftar-showcase__now-tag {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.7rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fde68a;
+}
+
+.daftar-showcase__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.daftar-showcase__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.daftar-showcase__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c2410c;
+  margin: 0 0 0.35rem;
+}
+
+.daftar-showcase__top h4 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  margin: 0;
+  color: #111d33;
+}
+
+.daftar-showcase__sub {
+  margin: 0.45rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(17, 29, 51, 0.78);
+  max-width: 54ch;
+}
+
+.daftar-showcase__album-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(17, 29, 51, 0.2);
+  color: #111d33;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.daftar-showcase__album-link:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+}
+
+/* 4-Track Interactive Grid */
+.daftar-tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.daftar-track-tile {
+  display: grid;
+  grid-template-columns: 58px 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(17, 29, 51, 0.12);
+  color: #111d33;
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.daftar-track-tile:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(17, 29, 51, 0.28);
+}
+
+.daftar-track-tile.is-active {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: #111d33;
+  box-shadow: 0 10px 26px rgba(17, 29, 51, 0.12);
+}
+
+.daftar-track-tile__thumb {
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+}
+
+.daftar-track-tile__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.daftar-track-tile__meta {
+  min-width: 0;
+}
+
+.daftar-track-tile__time {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c2410c;
+  margin-bottom: 0.18rem;
+}
+
+.daftar-track-tile__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.daftar-track-tile__lyric {
+  display: block;
+  font-size: 0.7rem;
+  color: rgba(17, 29, 51, 0.68);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0.15rem;
+}
+
+.daftar-track-tile__play {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(17, 29, 51, 0.1);
+  color: #111d33;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.daftar-track-tile:hover .daftar-track-tile__play,
+.daftar-track-tile.is-active .daftar-track-tile__play {
+  background: #111d33;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+/* Enhanced Tracklist Posters on ReleaseDetail (/music/daftar) */
+.release-detail__track-main {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.release-detail__track-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.release-detail__track-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Foldout Tracklist + Hover Poster Drop Stage */
+.release-detail__tracks-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 320px;
+  gap: 2.2rem;
+  align-items: start;
+}
+
+.release-detail__tracks-list {
+  margin: 0;
+  padding: 0;
+}
+
+.release-detail__track-row {
+  cursor: pointer;
+  border-radius: 10px;
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+  transition:
+    background 220ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.release-detail__track-row:hover,
+.release-detail__track-row.is-hovered {
+  background: rgba(255, 255, 255, 0.72);
+  transform: translateX(6px);
+  box-shadow: 0 10px 24px rgba(17, 29, 51, 0.08);
+}
+
+.release-detail__poster-drop {
+  position: sticky;
+  top: 6rem;
+  padding: 1.25rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(32, 37, 47, 0.14);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+  transition: border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.release-detail__poster-drop.is-active {
+  border-color: rgba(45, 122, 120, 0.45);
+  box-shadow: 0 24px 52px rgba(15, 23, 42, 0.16);
+}
+
+.poster-drop-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  animation: poster-drop-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes poster-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.95) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.poster-drop-card__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.24);
+  z-index: 2;
+}
+
+.poster-drop-card__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.poster-drop-card__vinyl {
+  position: absolute;
+  top: 12px;
+  right: -18px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at center, #0f172a 0 3px, #1e293b 3px 6px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+  animation: yt-vinyl-spin 8s linear infinite;
+  pointer-events: none;
+}
+
+.poster-drop-card__pill {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.poster-drop-card__caption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.poster-drop-card__caption p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  opacity: 0.76;
+}
+
+@media (max-width: 900px) {
+  .release-detail__tracks-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .release-detail__poster-drop {
+    position: static;
+    max-width: 340px;
+  }
+
+  .poster-drop-card__vinyl {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .daftar-showcase {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+
+  .daftar-showcase__vinyl {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .daftar-tracks-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

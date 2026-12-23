@@ -4,21 +4,56 @@
     "slug": "routine",
     "title": "Routine",
     "type": "single",
-    "releaseDate": "2026-10-15",
-    "coverImage": "/assets/Music/Originals/Daftar/Daftar-poster.jpg",
+    "releaseDate": "2026-12-07",
+    "coverImage": "/assets/Music/Originals/Daftar/Routine.png",
+    "audioPreview": "/assets/Music/Originals/Daftar/Routine.mp3",
     "duration": "03:15",
     "description": "Track 01 of DAFTAR — Morning 9 AM chai, opening unread emails, and setting up the desk for the workday.",
-    "mood": ["routine", "morning", "office-life"],
+    "mood": [
+      "routine",
+      "morning",
+      "office-life"
+    ],
     "links": {},
-    "lyricFragments": ["Ghar se daftar, daftar se ghar / Ek hi dhun mein guzare din bhr"],
+    "lyricFragments": [
+      "Subah ki bheed mein\nChehra mera dhundhla\nLocal mein khade-khade\nDil bhi hua budha",
+      "Office ki kursi pe\nDin bhar main jame rahoon\nScreen ki roshni mein\nKhud se hi ladte rahoon",
+      "File-ein, mail, ye table\nSab kuch wahi purana\nGhadi ki suiyaan poochhein\nKab hoga ghar jaana",
+      "Saheb ki nazar bhaari\nBoli mein sookhi dhaar\nMan bole, chal nikal\nPar pair hain laachaar",
+      "Ye routine, ye routine\nSaanson pe baithi zanjeer\nYe routine, ye routine\nMain hoon bheed mein ek fakeer",
+      "Na-na-na, main chaloon\nDil kahe, bas chal\nNa-na-na, main jhukoon\nPhir bhi bacha hai kal\n(Routine, routine)",
+      "Canteen ki thaali mein\nZindagi ka kadwa swaad\nDaal mein udte keede\nAur dil mein koi sawaal",
+      "Chutney ke kone mein\nChhupa hai ek daraavna sach\nMaine hans ke taala hai\nPar pet mein uthta jakad",
+      "Mitti ki khushboo si\nLocal ke dibbe mein bheed\nKhidki se bhaagta shehar\nAur aankhon mein namkeen neend",
+      "Manager bole \"fatafat\"\nMaine sir ko haan mein hilaaya\nAndar se koi toota\nPhir bhi kaam nibhaaya",
+      "Ye routine, ye routine\nSaanson pe baithi zanjeer\nYe routine, ye routine\nMain hoon bheed mein ek fakeer",
+      "Na-na-na, main chaloon\nDil kahe, bas chal\nNa-na-na, main jhukoon\nPhir bhi bacha hai kal\n(Routine, routine)",
+      "Na koi shor-gul mein\nMeri aah suni jaaye\nPhir bhi is safar mein\nEk rooh mujhe bulaaye",
+      "Dil bole, sabr rakh\nRaat nahi sadaa rahegi\nYah shehar, yah thakaan\nEk din dua banegi",
+      "Ye routine, ye routine\nSaanson pe baithi zanjeer\nYe routine, ye routine\nMain hoon bheed mein ek fakeer",
+      "Na-na-na, main chaloon\nDil kahe, bas chal\nNa-na-na, main jhukoon\nPhir bhi bacha hai kal\n(Routine, routine)"
+    ],
     "lyricContext": "The acoustic opening track setting the scene for a 9-to-5 workday.",
     "story": "Written while holding a hot cup of tea at the desk before the morning standup.",
     "storyPlace": "Office Desk / 9:00 AM",
-    "credits": [{ "role": "vocals, lyrics, composition", "name": "Om Nandurkar" }],
+    "credits": [
+      {
+        "role": "vocals, lyrics, composition",
+        "name": "Om Nandurkar"
+      }
+    ],
     "versions": [],
-    "timeline": [{ "date": "Coming Soon", "title": "releasing with DAFTAR EP", "detail": "Track 01" }],
-    "relatedIds": ["daftar-001"],
-    "published": false,
+    "timeline": [
+      {
+        "date": "December 2026",
+        "title": "released with DAFTAR Album",
+        "detail": "Track 01"
+      }
+    ],
+    "relatedIds": [
+      "daftar-001"
+    ],
+    "published": true,
     "featured": false
   },
   {
@@ -26,21 +61,51 @@
     "slug": "office-mein-ishq",
     "title": "Office Mein Ishq",
     "type": "single",
-    "releaseDate": "2026-10-15",
-    "coverImage": "/assets/Music/Originals/Daftar/Daftar-poster.jpg",
+    "releaseDate": "2026-12-07",
+    "coverImage": "/assets/Music/Originals/Daftar/Office Mein Ishq.png",
+    "audioPreview": "/assets/Music/Originals/Daftar/Office Mein Ishq.mp3",
     "duration": "03:45",
     "description": "Track 02 of DAFTAR — Stolen glances across cubicles, shared coffee machine laughs, and silent office romance.",
-    "mood": ["romantic", "playful", "pop"],
+    "mood": [
+      "romantic",
+      "playful",
+      "pop"
+    ],
     "links": {},
-    "lyricFragments": ["Printer ki aawaz ke peeche / Main tera naam sunta hoon"],
+    "lyricFragments": [
+      "Subah ki file, chai ki ghoont\nKursi pe baitha, main aadha toot\nScreen pe naam, aur email ki dhool\nDil bhi type kare, yahi hai usool",
+      "Lift ke baahar, bheed mein akela\nShehar ke shor mein, mera hi mela\nBaitha hoon phir bhi, daud raha hoon\nKhud se hi roz, thoda lad raha hoon",
+      "Manager bole, \"aaj jaldi bhej\"\nMaine hans ke kaha, \"haan, abhi bas ek page\"\nPar khidki ke paar, jab hawa ne chhua\nDil ne kaha, koi to hai yahaan",
+      "Office mein ishq, office mein ishq\nDil ko yahi hai, dil ko yahi ishq\nOffice mein ishq, office mein ishq\nRoutine ke beech bhi, jaage ye ishq\n(Office mein ishq)\n(Office mein ishq)",
+      "Canteen ki thaali, aur usmein keede\nPhir bhi hum hanse, jaise hon bade\nPoori ki ginti, sauce ka hisaab\nZindagi bhi jaise, ek lamba jawaab",
+      "Mumbai local mein, dhakka aur neend\nKhidki se dikhti, dhundhli si reet\nBheed mein khada main, naam tera dhoondhoon\nKis station par, apna ghar poochhoon",
+      "Seeti ki aawaaz, aur dhadkan tez\nBheetar se koi bola, \"ab mat ruk\"\nMaine aankhein band ki, bahut dheere se\nTere bina bhi, tera naam likha",
+      "Office mein ishq, office mein ishq\nDil ko yahi hai, dil ko yahi ishq\nOffice mein ishq, office mein ishq\nRoutine ke beech bhi, jaage ye ishq\n(Office mein ishq)\n(Office mein ishq)",
+      "Tere liye nahi, to kiske liye\nYe tie, ye bag, ye din kis liye\nEk sufi sa rang, meri saanson mein hai\nDil kahe har din, teri raahon mein hai",
+      "Na naam koi, na shor koi\nBas rooh ki tarah, ek daur koi\nChalta rahe ye, purana safar\nAur office bane, milne ka ghar",
+      "Office mein ishq, office mein ishq\nDil ko yahi hai, dil ko yahi ishq\nOffice mein ishq, office mein ishq\nRoutine ke beech bhi, jaage ye ishq\nOffice mein ishq, office mein ishq\n(Office mein ishq)\nRoutine ke beech bhi, jaage ye ishq"
+    ],
     "lyricContext": "A catchy, warm pop track about how love sneaks into mundane office routines.",
     "story": "Inspired by watching how people's faces light up when a specific coworker walks into the room.",
     "storyPlace": "Coffee Machine / 2:30 PM",
-    "credits": [{ "role": "vocals, lyrics, composition", "name": "Om Nandurkar" }],
+    "credits": [
+      {
+        "role": "vocals, lyrics, composition",
+        "name": "Om Nandurkar"
+      }
+    ],
     "versions": [],
-    "timeline": [{ "date": "Coming Soon", "title": "releasing with DAFTAR EP", "detail": "Track 02" }],
-    "relatedIds": ["daftar-001"],
-    "published": false,
+    "timeline": [
+      {
+        "date": "December 2026",
+        "title": "released with DAFTAR Album",
+        "detail": "Track 02"
+      }
+    ],
+    "relatedIds": [
+      "daftar-001"
+    ],
+    "published": true,
     "featured": false
   },
   {
@@ -48,21 +113,48 @@
     "slug": "daftar-ka-dhua",
     "title": "Daftar Ka Dhua",
     "type": "single",
-    "releaseDate": "2026-10-15",
-    "coverImage": "/assets/Music/Originals/Daftar/Daftar-poster.jpg",
+    "releaseDate": "2026-12-07",
+    "coverImage": "/assets/Music/Originals/Daftar/Daftar ka Dhua.png",
+    "audioPreview": "/assets/Music/Originals/Daftar/Daftar Ka Dhua.mp3",
     "duration": "03:40",
     "description": "Track 03 of DAFTAR — Late evening overtime, tea break vent sessions, and city skyline reflections.",
-    "mood": ["late-night", "melancholy", "indie"],
+    "mood": [
+      "late-night",
+      "melancholy",
+      "indie"
+    ],
     "links": {},
-    "lyricFragments": ["Daftar ka dhua, shaam ki chai / Thoda sa dard, thodi si aashai"],
+    "lyricFragments": [
+      "Subah ki ghadi, wahi purani chaal\nFilon ke beech mein, mera haal behaal\nKursi se chipka, jaise koi kaagaz\nNaam to mera hai, par man hai aawaaz\nCoffee thandi, aankhon mein dhuaan\nBheed mein hoon phir bhi, sabse judaa",
+      "Har ghadi poochhe, kab hoga mukaam\nMain bhi to chal doon, ya tera hi naam\nDil kahe, ya Rab, thoda sa sehla\nIs shor ke dariya mein, raasta dikhla",
+      "Daftar ka dhuaan, daftar ka dhuaan\nDil ko bhi kar de, daftar ka dhuaan\nDaftar ka dhuaan, daftar ka dhuaan\nYa Ali, ya Haq, bacha le zara",
+      "Canteen ki thaali mein, chupke se kaun\nCheentiyan ghoom rahi, jaise chhota sa jhonk\nSaabut si hansi bhi, aadhi reh gayi\nNamak kam, sannaata zyada sahi\nLog hain aas-paas, par koi nahi paas\nHaathon mein kaam hai, aankhon mein pyaas",
+      "Kahaan hai sukoon, kahaan hai wafa\nIn seaton ke jungle mein, koi to hawa\nMaine bhi kaha, mujhko na thaka\nYa Rab, mere andar, ujaala jala",
+      "Daftar ka dhuaan, daftar ka dhuaan\nDil ko bhi kar de, daftar ka dhuaan\nDaftar ka dhuaan, daftar ka dhuaan\nYa Ali, ya Haq, bacha le zara",
+      "Akela nahi main, ye din bhi guzrenge\nSookhi in filon mein, gul bhi bikhrenge\nMaula, tu hi rehbar, tu hi mera sada\nTooti hui saanson mein, rakh de kuch maza",
+      "Daftar ka dhuaan, daftar ka dhuaan\nDil ko bhi kar de, daftar ka dhuaan\nDaftar ka dhuaan, daftar ka dhuaan\nYa Ali, ya Haq, bacha le zara\nDaftar ka dhuaan, daftar ka dhuaan\nThak kar bhi gaaoon, daftar ka dhuaan"
+    ],
     "lyricContext": "An atmospheric indie track built on ambient guitar and late-night city tones.",
     "story": "Written during a 7 PM terrace break looking over the illuminated skyline.",
     "storyPlace": "Office Terrace / 7:00 PM",
-    "credits": [{ "role": "vocals, lyrics, composition", "name": "Om Nandurkar" }],
+    "credits": [
+      {
+        "role": "vocals, lyrics, composition",
+        "name": "Om Nandurkar"
+      }
+    ],
     "versions": [],
-    "timeline": [{ "date": "Coming Soon", "title": "releasing with DAFTAR EP", "detail": "Track 03" }],
-    "relatedIds": ["daftar-001"],
-    "published": false,
+    "timeline": [
+      {
+        "date": "December 2026",
+        "title": "released with DAFTAR Album",
+        "detail": "Track 03"
+      }
+    ],
+    "relatedIds": [
+      "daftar-001"
+    ],
+    "published": true,
     "featured": false
   },
   {
@@ -70,21 +162,55 @@
     "slug": "local-ki-thakan",
     "title": "Local Ki Thakan",
     "type": "single",
-    "releaseDate": "2026-10-15",
-    "coverImage": "/assets/Music/Originals/Daftar/Daftar-poster.jpg",
+    "releaseDate": "2026-12-07",
+    "coverImage": "/assets/Music/Originals/Daftar/Local Ki Thakan.png",
+    "audioPreview": "/assets/Music/Originals/Daftar/Local Ki Thakan.mp3",
     "duration": "03:40",
     "description": "Track 04 of DAFTAR — Standing by the local train door at night, watching Mumbai blur past as work fatigue melts away.",
-    "mood": ["commute", "comfort", "acoustic"],
+    "mood": [
+      "commute",
+      "comfort",
+      "acoustic"
+    ],
     "links": {},
-    "lyricFragments": ["Local ki thakan mein bhi ek sukoon hai / Tu ghar pe mera intezaar karti hai"],
+    "lyricFragments": [
+      "Subah ki bheed mein chehra purana\nLocal ki khidki, dhool ka bahaana\nBag mein file-ein, aankhon mein paani\nMinton mein kat-ti hai poori kahaani",
+      "Office ki kursi, saanson par pehra\nScreen pe taarikhein, dil pe hai ghera\nCall pe manager, oopar se neeche\nMain bheed mein hoon, par hoon sabse peeche",
+      "Routine ka chakkar, din-raat wahi\nKhud se bhi poochhoon, main hoon kahin?\nDheere se bole man ka darwaaza\nThoda sa ruk ja, thoda sa baaza",
+      "Local ki thakaan\nDil ki thakaan\nMain chaloon, main rahoon\nPar kahaan, kahaan?",
+      "Local ki thakaan (oh-oh)\nDil ki thakaan (oh-oh)\nRoz ki yahi dua\nMain bachoon, main bachoon",
+      "Canteen ki thaali, oopar se rangeen\nNeeche se nikle chhote-chhote keen\nRoti pe chaltin ajeeb si rekhaayein\nSab muskuraayein, main chupchaap kha jaayein",
+      "Table pe phone hai, man kahin aur\nLunch ke bahaane bhi lagta hai shor\nSignature, mail, aur filon ka dher\nAndar ka bachcha hua der se dehar",
+      "Khidki ke paar wo samandar nahi\nBas platform hai, par safar wahin\nDhadkan kahe phir bhi aage badha ja\nToote hue din mein thoda sa ga ja",
+      "Local ki thakaan\nDil ki thakaan\nMain chaloon, main rahoon\nPar kahaan, kahaan?",
+      "Local ki thakaan (oh-oh)\nDil ki thakaan (oh-oh)\nRoz ki yahi dua\nMain bachoon, main bachoon",
+      "Na main akela, na ye shehar khaamosh\nHar thake chehre mein apna sa hosh\nKuch dard saleeke se gungunaaye\nKuch naam bina kahe paas bulaaye",
+      "Main haar ke bhi thoda sa jiyoon\nBheed mein khokar bhi khud ko chunoon\nDheeme se bheetar koi geet kahe\nRuk bhi jaayein, to din bhi bahe",
+      "Local ki thakaan\nDil ki thakaan\nMain chaloon, main rahoon\nPar kahaan, kahaan?",
+      "Local ki thakaan (oh-oh)\nDil ki thakaan (oh-oh)\nRoz ki yahi dua\nMain bachoon, main bachoon",
+      "Local ki thakaan\nDil ki thakaan\nBheed mein bhi main\nThoda sa, thoda sa pehchaan"
+    ],
     "lyricContext": "The gentle acoustic finale bringing the workday home.",
     "story": "Composed on the fast local train from Churchgate back to home station.",
     "storyPlace": "Mumbai Local Train / 9:30 PM",
-    "credits": [{ "role": "vocals, lyrics, composition", "name": "Om Nandurkar" }],
+    "credits": [
+      {
+        "role": "vocals, lyrics, composition",
+        "name": "Om Nandurkar"
+      }
+    ],
     "versions": [],
-    "timeline": [{ "date": "Coming Soon", "title": "releasing with DAFTAR EP", "detail": "Track 04" }],
-    "relatedIds": ["daftar-001"],
-    "published": false,
+    "timeline": [
+      {
+        "date": "December 2026",
+        "title": "released with DAFTAR Album",
+        "detail": "Track 04"
+      }
+    ],
+    "relatedIds": [
+      "daftar-001"
+    ],
+    "published": true,
     "featured": false
   },
   {
@@ -94,6 +220,7 @@
     "type": "single",
     "releaseDate": "2026-09-19",
     "coverImage": "/assets/Music/Originals/First-Drop/First-Drop.jpg",
+    "audioPreview": "/assets/Music/Originals/First-Drop/First Drop.mp3",
     "duration": "03:30",
     "description": "Om Nandurkar's new single 'First Drop'—an acoustic sunset reflection on rain, new feelings, and quiet warmth. Out now on Spotify.",
     "mood": [
@@ -176,173 +303,5 @@
     "featured": true,
     "pastelBg": "#fcf0f2",
     "accentColor": "#c44c66"
-  },
-  {
-    "id": "song-layout-001",
-    "slug": "postcard-for-2-17-am",
-    "title": "Postcard for 2:17 AM",
-    "type": "single",
-    "releaseDate": "2026-04-17",
-    "coverImage": "",
-    "audioPreview": "/assets/om-illustrative-audio-sketch.mp3",
-    "duration": "01:00",
-    "description": "A one-minute midnight instrumental: tape-warm electric piano, a small guitar figure, and the feeling of a window left open after the conversation ends.",
-    "mood": [
-      "late-night",
-      "warm",
-      "instrumental"
-    ],
-    "links": {},
-    "lyricFragments": [
-      "an open window / a small guitar figure",
-      "the first strange take / kept in the room"
-    ],
-    "lyricContext": "This is an instrumental studio sketch, so the margin keeps sound-images rather than lyrics.",
-    "story": "A first proof built around a tape-warm electric piano, a guitar figure, and the feeling of the conversation continuing after the room is quiet.",
-    "storyPlace": "late desk / window open",
-    "credits": [
-      {
-        "role": "sound, arrangement",
-        "name": "Om Nandurkar"
-      },
-      {
-        "role": "first proof",
-        "name": "om // small hours"
-      }
-    ],
-    "versions": [
-      {
-        "id": "postcard-first-proof",
-        "label": "first proof",
-        "description": "The small, warm version that began the room.",
-        "audioPreview": "/assets/om-illustrative-audio-sketch.mp3"
-      },
-      {
-        "id": "postcard-window-mix",
-        "label": "window mix",
-        "description": "A later space reserved for a second arrangement.",
-        "audioPreview": ""
-      }
-    ],
-    "timeline": [
-      {
-        "date": "April 12",
-        "title": "a chord left on the desk",
-        "detail": "The first harmonic loop stayed after a late session."
-      },
-      {
-        "date": "April 15",
-        "title": "guitar enters",
-        "detail": "A small figure gave the sketch a moving edge."
-      },
-      {
-        "date": "April 17",
-        "title": "first pressing",
-        "detail": "The one-minute version was filed in the listening room."
-      }
-    ],
-    "relatedIds": [
-      "album-layout-001"
-    ],
-    "published": true,
-    "featured": true
-  },
-  {
-    "id": "song-layout-002",
-    "slug": "soft-morning-rehearsal",
-    "title": "Soft Morning Rehearsal",
-    "type": "demo",
-    "releaseDate": "2026-05-09",
-    "coverImage": "",
-    "audioPreview": "",
-    "duration": "02:13",
-    "description": "An unhurried demo filed beside the kettle: a pulse, a half-sung shape, and one line waiting for its final home.",
-    "mood": [
-      "morning",
-      "soft-focus",
-      "demo"
-    ],
-    "links": {},
-    "lyricFragments": [
-      "not all beginnings / need to be loud"
-    ],
-    "lyricContext": "A handwritten fragment held beside the rehearsal recording.",
-    "story": "A sketch that is still deciding what kind of morning it belongs to.",
-    "storyPlace": "kitchen table / first light",
-    "credits": [
-      {
-        "role": "sketch, voice note",
-        "name": "Om Nandurkar"
-      }
-    ],
-    "versions": [
-      {
-        "id": "soft-morning-demo",
-        "label": "room tone",
-        "description": "A future audio preview can sit here.",
-        "audioPreview": ""
-      }
-    ],
-    "timeline": [
-      {
-        "date": "May 09",
-        "title": "first note",
-        "detail": "The idea stayed in the blue room through the first rainy morning."
-      }
-    ],
-    "relatedIds": [
-      "album-layout-001"
-    ],
-    "published": true,
-    "featured": false
-  },
-  {
-    "id": "song-layout-003",
-    "slug": "the-space-between-trains",
-    "title": "The Space Between Trains",
-    "type": "collaboration",
-    "releaseDate": "2026-06-02",
-    "coverImage": "",
-    "audioPreview": "",
-    "duration": "03:04",
-    "description": "A slow-drum thought for two notebooks and the particular silence found on a platform after midnight.",
-    "mood": [
-      "city-night",
-      "moving",
-      "collaboration"
-    ],
-    "links": {},
-    "lyricFragments": [
-      "some silences / travel with us"
-    ],
-    "lyricContext": "One short fragment held at the edge of the track.",
-    "story": "A sound world kept open for the conversations that can grow beside Om’s work.",
-    "storyPlace": "platform / after midnight",
-    "credits": [
-      {
-        "role": "open collaborator space",
-        "name": "to be credited with consent"
-      }
-    ],
-    "versions": [
-      {
-        "id": "between-trains-outline",
-        "label": "outline",
-        "description": "A future audio preview can sit here.",
-        "audioPreview": ""
-      }
-    ],
-    "timeline": [
-      {
-        "date": "June 02",
-        "title": "a place held",
-        "detail": "The archive keeps a small space for a future collaboration."
-      }
-    ],
-    "relatedIds": [
-      "album-layout-001"
-    ],
-    "published": true,
-    "featured": false
   }
 ]

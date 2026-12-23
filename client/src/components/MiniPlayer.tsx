@@ -5,8 +5,8 @@
 import { Pause, Play, Volume2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const demoSource = "/assets/om-illustrative-audio-sketch.mp3";
-const demoTitle = "Postcard for 2:17 AM";
+const demoSource = "/assets/Music/Originals/First-Drop/First Drop.mp3";
+const demoTitle = "First Drop";
 
 type ReleasePlayDetail = { id: string; title: string; source: string; label?: string };
 

@@ -4,10 +4,11 @@
  */
 import { ArrowLeft, ArrowUpRight, Clock3, ExternalLink, FileMusic, ListMusic, Music2, Orbit, Pause, Play, Quote, ScrollText, Sparkles, UsersRound } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link, useParams } from "wouter";
+import { Link, useLocation, useParams } from "wouter";
 import SiteShell from "@/components/SiteShell";
 import ScheduledReleaseModal from "@/components/ScheduledReleaseModal";
 import { findRelease, findSongById, publishedReleases, contactDetails, type Song } from "@/lib/content";
+import "../music-youtube.css";
 
 function getSpotifyEmbedUrl(url?: string): string | null {
   if (!url) return null;
@@ -17,9 +18,11 @@ function getSpotifyEmbedUrl(url?: string): string | null {
 
 export default function ReleaseDetail() {
   const { slug } = useParams<{ slug: string }>();
+  const [, setLocation] = useLocation();
   const release = findRelease(slug);
   const [isPlaying, setIsPlaying] = useState(false);
   const [scheduledTrack, setScheduledTrack] = useState<string | null>(null);
+  const [hoveredTrackId, setHoveredTrackId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!release) return;
@@ -131,7 +134,109 @@ export default function ReleaseDetail() {
             </div>
           </div>
         </div>
-        {tracks.length > 0 && <section className="release-detail__tracks"><div><p className="section-kicker"><ListMusic size={14} /> foldout track list</p><h2>Four rooms,<br /><em>one spine.</em></h2></div><ol>{tracks.map((track, index) => <li key={track.id}><span>{String(index + 1).padStart(2, "0")}</span><div><strong>{track.title}</strong><small>{track.duration} · {track.mood?.[0]}</small></div>{track.audioPreview ? <button onClick={() => window.dispatchEvent(new CustomEvent("creator-studio:play-release", { detail: { id: track.id, title: track.title, source: track.audioPreview, label: "album track" } }))} type="button"><Play fill="currentColor" size={14} /> play</button> : <button onClick={() => setScheduledTrack(track.title)} style={{ background: "#20252f", color: "#ffffff", border: "none", padding: "0.4rem 0.8rem", borderRadius: "6px", fontSize: "0.75rem", fontWeight: "700", display: "inline-flex", alignItems: "center", gap: "0.3rem", cursor: "pointer" }} type="button">open <ArrowUpRight size={14} /></button>}</li>)}</ol></section>}
+        {tracks.length > 0 && (() => {
+          const previewTrack = tracks.find((t) => t.id === hoveredTrackId) ?? null;
+          const previewPoster = previewTrack?.coverImage || release.coverImage;
+          const handlePlayAndOpen = (track: Song) => {
+            if (track.audioPreview) {
+              window.dispatchEvent(
+                new CustomEvent("creator-studio:play-release", {
+                  detail: { id: track.id, title: track.title, source: track.audioPreview, label: release.title },
+                })
+              );
+            }
+            setLocation(`/music/${track.slug}`);
+          };
+
+          return (
+            <section className="release-detail__tracks">
+              <div>
+                <p className="section-kicker"><ListMusic size={14} /> foldout track list</p>
+                <h2>Four rooms,<br /><em>one spine.</em></h2>
+              </div>
+
+              <div
+                className="release-detail__tracks-layout"
+                onMouseLeave={() => setHoveredTrackId(null)}
+              >
+                <ol className="release-detail__tracks-list">
+                  {tracks.map((track, index) => {
+                    const isHovered = hoveredTrackId === track.id;
+                    return (
+                      <li
+                        key={track.id}
+                        className={`release-detail__track-row ${isHovered ? "is-hovered" : ""}`}
+                        onMouseEnter={() => setHoveredTrackId(track.id)}
+                        onClick={() => handlePlayAndOpen(track)}
+                      >
+                        <span>{String(index + 1).padStart(2, "0")}</span>
+                        <div className="release-detail__track-main">
+                          {track.coverImage && (
+                            <div className="release-detail__track-thumb">
+                              <img src={track.coverImage} alt={`${track.title} poster`} />
+                            </div>
+                          )}
+                          <div>
+                            <strong>{track.title}</strong>
+                            <small>
+                              {track.storyPlace ? `${track.storyPlace} · ` : ""}
+                              {track.duration} · {track.mood?.[0]}
+                            </small>
+                          </div>
+                        </div>
+                        {track.audioPreview ? (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handlePlayAndOpen(track);
+                            }}
+                            type="button"
+                          >
+                            <Play fill="currentColor" size={14} /> play &amp; open
+                          </button>
+                        ) : (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setScheduledTrack(track.title);
+                            }}
+                            style={{ background: "#20252f", color: "#ffffff", border: "none", padding: "0.4rem 0.8rem", borderRadius: "6px", fontSize: "0.75rem", fontWeight: "700", display: "inline-flex", alignItems: "center", gap: "0.3rem", cursor: "pointer" }}
+                            type="button"
+                          >
+                            open <ArrowUpRight size={14} />
+                          </button>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+
+                {/* Live Hover Poster Drop Stage */}
+                <aside className={`release-detail__poster-drop ${previewTrack ? "is-active" : ""}`} aria-live="polite">
+                  {previewPoster && (
+                    <div key={previewTrack?.id ?? "album-cover"} className="poster-drop-card">
+                      <div className="poster-drop-card__vinyl" aria-hidden="true" />
+                      <div className="poster-drop-card__frame">
+                        <img src={previewPoster} alt={previewTrack ? `${previewTrack.title} poster` : `${release.title} poster`} />
+                        <span className="poster-drop-card__pill">
+                          {previewTrack ? previewTrack.storyPlace ?? "Track Preview" : "Hover a song"}
+                        </span>
+                      </div>
+                      <div className="poster-drop-card__caption">
+                        <strong>{previewTrack ? previewTrack.title : release.title}</strong>
+                        <p>
+                          {previewTrack
+                            ? previewTrack.lyricFragments?.[0]?.split("\n")[0] ?? previewTrack.description
+                            : "Move your cursor over any track to drop its poster here — click to play & open its page."}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </aside>
+              </div>
+            </section>
+          );
+        })()}
         
         <ScheduledReleaseModal
           isOpen={Boolean(scheduledTrack)}
