@@ -1,7 +1,8 @@
-import { ArrowDown, ArrowUpRight, BookOpen, BookText, ChevronDown, ChevronUp, FlaskConical, FolderOpen, Library as LibraryIcon, SlidersHorizontal, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpen, BookText, ChevronDown, ChevronUp, Feather, FlaskConical, FolderOpen, Library as LibraryIcon, SlidersHorizontal, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
 import SiteShell from "@/components/SiteShell";
+import { EarlyDraftLuckModal } from "@/components/EarlyDraftLuckModal";
 import { allLibraryItems, publishedBooks, publishedResearch, type Book, type ResearchPaper, type LibraryItem } from "@/lib/content";
 import "../books.css";
 
@@ -123,6 +124,7 @@ export default function Library() {
   const [activeFilter, setActiveFilter] = useState<LibraryFilter>("all");
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({});
   const [activeCover, setActiveCover] = useState<"meadow" | "sky">("meadow");
+  const [isLuckModalOpen, setIsLuckModalOpen] = useState(false);
 
   const toggleSection = (section: string) => {
     setExpandedSections((prev) => ({ ...prev, [section]: !prev[section] }));
@@ -243,6 +245,23 @@ export default function Library() {
                     02 · Sky Cover
                   </button>
                 </div>
+
+                <div style={{ marginTop: "0.75rem" }}>
+                  <button
+                    type="button"
+                    className="ed-trigger"
+                    onClick={() => setIsLuckModalOpen(true)}
+                  >
+                    <span className="ed-trigger__seal" aria-hidden="true">
+                      <Feather size={12} strokeWidth={2.1} />
+                    </span>
+                    <span className="ed-trigger__copy">
+                      <span className="ed-trigger__main">Wanna try your luck?</span>
+                      <span className="ed-trigger__sub">and get the early draft</span>
+                    </span>
+                    <ArrowUpRight size={14} className="ed-trigger__arrow" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
 
               <div className="upcoming-novel-spotlight__stage">
@@ -355,6 +374,11 @@ export default function Library() {
           <div className="library-empty"><FlaskConical size={40} /><p>No research papers filed yet.</p></div>
         )}
       </section>
+
+      <EarlyDraftLuckModal
+        isOpen={isLuckModalOpen}
+        onClose={() => setIsLuckModalOpen(false)}
+      />
     </SiteShell>
   );
 }

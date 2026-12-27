@@ -1,14 +1,16 @@
-import { ArrowUpRight, BookOpen, Sparkles } from "lucide-react";
+import { ArrowUpRight, BookOpen, Feather, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
 import confetti from "canvas-confetti";
 import { toast } from "sonner";
+import { EarlyDraftLuckModal } from "./EarlyDraftLuckModal";
 import "./upcoming-book-banner.css";
 
 export default function UpcomingBookBanner() {
   const [activeCover, setActiveCover] = useState<"meadow" | "sky">("meadow");
   const [hypeCount, setHypeCount] = useState(142);
   const [hasHyped, setHasHyped] = useState(false);
+  const [isLuckModalOpen, setIsLuckModalOpen] = useState(false);
 
   const triggerHype = () => {
     confetti({
@@ -107,12 +109,32 @@ export default function UpcomingBookBanner() {
               <span className="ubb-hype-count">✨ {hypeCount}</span>
             </button>
 
+            <button
+              type="button"
+              className="ed-trigger"
+              onClick={() => setIsLuckModalOpen(true)}
+            >
+              <span className="ed-trigger__seal" aria-hidden="true">
+                <Feather size={12} strokeWidth={2.1} />
+              </span>
+              <span className="ed-trigger__copy">
+                <span className="ed-trigger__main">Wanna try your luck?</span>
+                <span className="ed-trigger__sub">and get the early draft</span>
+              </span>
+              <ArrowUpRight size={14} className="ed-trigger__arrow" aria-hidden="true" />
+            </button>
+
             <Link href="/library" className="ubb-library-link">
               explore the library <ArrowUpRight size={15} />
             </Link>
           </div>
         </div>
       </div>
+
+      <EarlyDraftLuckModal
+        isOpen={isLuckModalOpen}
+        onClose={() => setIsLuckModalOpen(false)}
+      />
     </section>
   );
 }
